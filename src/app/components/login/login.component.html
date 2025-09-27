@@ -1,0 +1,22 @@
+<div class="col-md-6 offset-3">
+    <div class="card">
+        <div class="card-header">login page</div>
+       <div *ngIf="errorMessage" class="text-danger">{{errorMessage}}</div>
+        <form [formGroup]="loginFormGroup" (ngSubmit)="handleLogin()">
+            <div class="card-body">
+                <div class="mb-3">
+                    <label class="forme-label">username</label>
+                    <input class="form-control" type="text" formControlName="username">
+                </div>
+                <div class="mb-3">
+                    <label class="forme-label">password</label>
+                    <input class="form-control" type="password" formControlName="password">
+                </div>
+                <div>
+                    <button class="btn btn-primary">login</button>
+                </div>
+            </div>
+        </form>
+        
+    </div>
+</div>>

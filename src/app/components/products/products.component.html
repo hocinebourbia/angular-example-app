@@ -1,0 +1,59 @@
+<div>
+    <div class="card">
+        <div class="card-header">List des produits</div>
+        <div class="card-body">
+            <ul class="nav nav-pills">
+                <li>
+                    <a class="btn btn-outline-info" routerLink="/admin/addProduct">Add product</a>
+                </li>
+            </ul>
+            <form [formGroup]="searchFormGroup" (ngSubmit)="handleSearchProducts()">
+                <div class="input-group">
+                    <label class="input-group-text">Search</label>
+                    <input class="form-control" type="text" formControlName="keyword">
+                    <button class="btn btn-primary">
+                      <i class="bi bi-search"></i>
+                    </button>
+                </div>
+            </form>
+            <table class="table">
+               <thead>
+                    <tr>
+                        <th>ID</th><th>Name</th><th>Price</th><th>Promotion</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let p of products">
+                        <td>{{p.id}}</td>
+                        <td>{{p.name}}</td>
+                        <td>{{p.price}}</td>
+                        <td>
+                            <i *ngIf="p.promotion==true" class="bi bi-heart-fill text-success"></i>
+                        </td>
+                        <td>
+                            <button (click)="handleSetProduct(p.id)" [ngClass]="p.promotion==true?'btn-primary':'btn-success'" class="btn ">
+                                <span *ngIf="p.promotion==true">promotion on</span>
+                                <span *ngIf="p.promotion==false">promotion on</span>
+                            </button>
+                        </td>
+                        <td>
+                            <button (click)="handleDeleteProduct(p)" class="btn btn-success">
+                                <i class="bi bi-trash"></i>
+                            </button>
+                        </td>
+                        <td>
+                            <button (click)="handleUpdateProduct(p.id)" class="btn btn-success">
+                                <i class="bi bi-file"></i>
+                            </button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <ul class="nav nav-pills">
+                <li *ngFor="let e of [].constructor(this.totalpage);let i=index">
+                    <a (click)="handelGoTo(i)" [ngClass]="i==this.currentpage?'btn-info':'btn-outline-info'" class="btn">{{i}}</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>

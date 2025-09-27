@@ -1,0 +1,25 @@
+<div class="col-6 offset-3">
+    <div class="card">
+        <div class="card-header">Add product</div>
+        <div class="card-body">
+           
+            <form [formGroup]="saveFormGroup" (submit)="handleAddProduct()">
+                <div class="mb-3">
+                    <label class="forme-label">name</label>
+                    <input class="form-control" type="text" formControlName="name">
+                </div>
+                <div class="mb-3">
+                    <label class="forme-label">price</label>
+                    <input class="form-control" type="text" formControlName="price">
+                </div>
+                <div class="mb-3">
+                    <label class="forme-label">promotion</label>
+                    <input class="form-check" type="checkbox" formControlName="promotion">
+                </div>
+                <div>
+                    <button class="btn btn-primary">save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
